@@ -11,9 +11,10 @@ public class Intake extends SubsystemBase {
     // --- Hardware ---
     private final Servo clawServo;      // open / close
     private final Servo armRotServo;    // rotate full arm (shoulder)
+    private final Servo armRotServo2;    // rotate full arm (shoulder)
 
     // --- Claw positions ---
-    public static double CLAW_OPEN  = 0.7;
+    public static double CLAW_OPEN  = 0.5;
     public static double CLAW_CLOSE = 0.3;
 
 
@@ -36,6 +37,10 @@ public class Intake extends SubsystemBase {
     public Intake(HardwareMap hwMap) {
         clawServo   = hwMap.get(Servo.class, "claw");
         armRotServo  = hwMap.get(Servo.class, "arm");
+        armRotServo2  = hwMap.get(Servo.class, "arm2");
+
+        armRotServo2.setDirection(Servo.Direction.REVERSE);
+        armRotServo.setDirection(Servo.Direction.REVERSE);
     }
 
     /**
@@ -46,12 +51,15 @@ public class Intake extends SubsystemBase {
         switch (currentIntakeState) {
             case IDLE:
                 armRotServo.setPosition(ARM_INIT);
+                armRotServo2.setPosition(ARM_INIT);
                 break;
             case PICKUP:
                 armRotServo.setPosition(ARM_PICKUP);
+                armRotServo2.setPosition(ARM_PICKUP);
                 break;
             case SERVE:
                 armRotServo.setPosition(ARM_DEPOSIT);
+                armRotServo2.setPosition(ARM_DEPOSIT);
                 break;
         }
     }
@@ -82,6 +90,10 @@ public class Intake extends SubsystemBase {
     public IntakeState getIntakeState() {
         return currentIntakeState;
     }
+    public ClawState getClawState() {
+        return currentClawState;
+    }
+
 
     @Override
     public void periodic() {

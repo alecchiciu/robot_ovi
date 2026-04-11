@@ -44,6 +44,26 @@ public class Teleop extends CommandOpMode {
         super.run();
         follower.update();
         follower.setTeleOpDrive(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x, true);
+
+        // button debug
+        telemetry.addData("CROSS", gamepad1.cross);
+        telemetry.addData("SQUARE", gamepad1.square);
+        telemetry.addData("TRIANGLE", gamepad1.triangle);
+        telemetry.addData("DPAD UP", gamepad1.dpad_up);
+        telemetry.addData("DPAD DOWN", gamepad1.dpad_down);
+        telemetry.addData("x", follower.getPose().getX());
+        telemetry.addData("y", follower.getPose().getY());
+        telemetry.addData("heading", Math.toDegrees(follower.getPose().getHeading()));
+
+        // subsystem state debug
+        telemetry.addData("Intake State", intake.getIntakeState());
+        //telemetry.addData("Claw State", intake.getCurrentClawState());
+        telemetry.addData("Slides State", slides.getSlidesState());
+        //telemetry.addData("arm pos", armRotServo.getPosition());
+        //telemetry.addData("claw pos", clawServo.getPosition());
+
+
         telemetry.update();
     }
+
 }

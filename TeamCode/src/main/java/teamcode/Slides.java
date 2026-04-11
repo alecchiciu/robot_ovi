@@ -14,8 +14,8 @@
         private final Servo slideDreapta;    // rotate full arm (shoulder)
 
         // --- slides positions ---
-        public static double SLIDES_DOWN = 0.7;
-        public static double SLIDES_UP = 0.7;
+        public static double SLIDES_DOWN = 0;
+        public static double SLIDES_UP = 0.1;
 
         public enum SlidesState {
             SERVE,
@@ -30,8 +30,8 @@
          * @param hwMap The hardware map from the OpMode.
          */
         public Slides(HardwareMap hwMap) {
-            slideStanga  = hwMap.get(Servo.class, "slideStanga");
-            slideDreapta = hwMap.get(Servo.class, "slideDreapta");
+            slideStanga  = hwMap.get(Servo.class, "slideSpate");
+            slideDreapta = hwMap.get(Servo.class, "slideFata");
 
             slideDreapta.setDirection(Servo.Direction.REVERSE);
             //slideStanga.setDirection(Servo.Direction.REVERSE);

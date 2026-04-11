@@ -8,21 +8,19 @@ import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.command.WaitCommand;
 
-
-//this auto is used withouth ododmetry, strafe and forward milliseconds along with drive power need manuall tuning
 @Config
 @Autonomous(name = "Auto Simple")
 public class AutoSimple extends CommandOpMode {
 
     private Intake intake;
     private Slides slides;
+    private SequentialCommandGroup auto;
 
     private DcMotor frontLeft, frontRight, backLeft, backRight;
 
-    // Tune these on the actual robot
-    public static double DRIVE_POWER  = 0.5;
-    public static long   FORWARD_MS   = 2000; // time to go 2m forward
-    public static long   STRAFE_MS    = 2000; // time to go 2m right
+    public static double DRIVE_POWER = 0.5;
+    public static long   FORWARD_MS  = 2000;
+    public static long   STRAFE_MS   = 2000;
 
     @Override
     public void initialize() {
@@ -33,7 +31,6 @@ public class AutoSimple extends CommandOpMode {
         backLeft   = hardwareMap.get(DcMotor.class, "backLeft");
         backRight  = hardwareMap.get(DcMotor.class, "backRight");
 
-        // match your Constants.java directions
         frontLeft.setDirection(DcMotor.Direction.REVERSE);
         backLeft.setDirection(DcMotor.Direction.REVERSE);
         frontRight.setDirection(DcMotor.Direction.FORWARD);
@@ -47,21 +44,18 @@ public class AutoSimple extends CommandOpMode {
         slides.setSlideState(Slides.SlidesState.IDLE);
         intake.setIntakeState(Intake.IntakeState.IDLE);
 
-        SequentialCommandGroup auto = new SequentialCommandGroup(
-
+        auto = new SequentialCommandGroup(
                 // Drive forward 2m
                 new InstantCommand(() -> driveForward(DRIVE_POWER)),
                 new WaitCommand(FORWARD_MS),
                 new InstantCommand(() -> stopMotors()),
-
-                new WaitCommand(200), // settle
+                new WaitCommand(200),
 
                 // Strafe right 2m
                 new InstantCommand(() -> strafeRight(DRIVE_POWER)),
                 new WaitCommand(STRAFE_MS),
                 new InstantCommand(() -> stopMotors()),
-
-                new WaitCommand(200), // settle
+                new WaitCommand(200),
 
                 // Serve
                 new InstantCommand(() -> {
@@ -76,7 +70,6 @@ public class AutoSimple extends CommandOpMode {
                 new InstantCommand(() -> strafeLeft(DRIVE_POWER)),
                 new WaitCommand(STRAFE_MS),
                 new InstantCommand(() -> stopMotors()),
-
                 new WaitCommand(200),
 
                 // Return: drive back 2m
@@ -90,11 +83,19 @@ public class AutoSimple extends CommandOpMode {
                     intake.setIntakeState(Intake.IntakeState.IDLE);
                 })
         );
-
-        schedule(auto);
     }
 
-    // --- Drive helpers ---
+    @Override
+    public void runOpMode() throws InterruptedException {
+        initialize();
+        waitForStart();
+        schedule(auto);
+        while (!isStopRequested() && opModeIsActive()) {
+            run();
+        }
+        reset();
+    }
+
     // Mecanum power matrix:
     //        FL    FR    BL    BR
     // fwd:   +     +     +     +
