@@ -37,6 +37,9 @@ public class Teleop extends CommandOpMode {
                 .whenPressed(new InstantCommand(() -> slides.setSlideState(Slides.SlidesState.IDLE)));
         controller1.getGamepadButton(GamepadKeys.Button.DPAD_UP)
                 .whenPressed(new InstantCommand(() -> slides.setSlideState(Slides.SlidesState.SERVE)));
+
+        intake.init();
+        slides.init();
     }
 
     @Override

@@ -61,6 +61,10 @@
             return currentSlidesState;
         }
 
+        public void init(){
+            setSlideState(SlidesState.IDLE);
+        }
+
         @Override
         public void periodic() {
             updateSlidesState();

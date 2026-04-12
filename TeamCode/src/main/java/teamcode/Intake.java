@@ -39,6 +39,7 @@ public class Intake extends SubsystemBase {
         armRotServo  = hwMap.get(Servo.class, "arm");
         armRotServo2  = hwMap.get(Servo.class, "arm2");
 
+        //clawServo.setDirection(Servo.Direction.REVERSE);
         armRotServo2.setDirection(Servo.Direction.REVERSE);
         armRotServo.setDirection(Servo.Direction.REVERSE);
     }
@@ -86,7 +87,10 @@ public class Intake extends SubsystemBase {
     public void toggleClaw(){
         setClawState(currentClawState == ClawState.OPEN ? ClawState.CLOSE : ClawState.OPEN);
     }
-
+    public void init(){
+        setIntakeState(IntakeState.IDLE);
+        setClawState(ClawState.OPEN);
+    }
     public IntakeState getIntakeState() {
         return currentIntakeState;
     }
